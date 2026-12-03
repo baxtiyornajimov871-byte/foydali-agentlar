@@ -121,10 +121,13 @@ def _tool_search_files(args: dict) -> str:
     for path in folder.rglob("*"):
         if len(hits) >= 100:
             break
-        if not path.is_file() or path.stat().st_size > MAX_FILE_BYTES:
+        if not path.is_file():
             continue
         try:
-            for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            safe_file = _safe_path(str(path.relative_to(WORKSPACE_DIR)))
+            if not safe_file.is_file() or safe_file.stat().st_size > MAX_FILE_BYTES:
+                continue
+            for line_no, line in enumerate(safe_file.read_text(encoding="utf-8").splitlines(), 1):
                 if query.casefold() in line.casefold():
                     hits.append(f"{path.relative_to(WORKSPACE_DIR)}:{line_no}: {line[:300]}")
                     if len(hits) >= 100:
