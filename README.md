@@ -28,6 +28,48 @@ Boshlang‘ich agentlar ro‘yxati: [catalog/agents.json](catalog/agents.json)
 
 Tanlash va xavfsizlik qoidalari: [docs/AGENT_TANLASH_QOIDALARI.md](docs/AGENT_TANLASH_QOIDALARI.md)
 
+
+## Birinchi Windows MVP
+
+Dastlabki ishchi qobiq qo‘shildi: Python/Tkinter boshqaruv oynasi, Ollama model ro‘yxatini tekshirish, win-agent backendini ishga tushirish/to‘xtatish va brauzer boshqaruv panelini ochish.
+
+### Talablar
+
+- Windows 10/11
+- Python 3.10+
+- Git for Windows
+- Node.js 20.3+
+- Ollama (lokal model bilan)
+
+### O‘rnatish
+
+PowerShell oynasida repozitoriy papkasidan:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\scripts\setup.ps1
+```
+
+So‘ng dasturni ishga tushirish:
+
+```powershell
+.\scripts\start.ps1
+```
+
+Yoki:
+
+```powershell
+py -3 app\main.py
+```
+
+### Hozirgi MVP chegaralari
+
+- win-agent alohida `D:\AI\Agents\win-agent` papkasiga olinadi; asl loyiha repozitoriyga ko‘chirib qo‘yilmaydi.
+- Agentning ish papkasi `D:\AI\FoydaliAgentlar\workspace`, ma’lumotlari esa `D:\AI\FoydaliAgentlar\data`.
+- Birinchi versiya win-agent boshqaruv panelini ochadi. win-agent ichki interfeysi hozircha ingliz tilida; o‘zbekcha to‘liq tarjima keyingi vazifa.
+- Bu MVP hali yakuniy EXE emas va kompyuterda amaliy sinovdan o‘tgan deb hisoblanmaydi.
+- Avtomatik tasdiqlash yoqilmagan. Xavfli amallarni tasdiqlash mexanizmi agentning o‘zida ham saqlanadi.
+
 ## Muhim
 
 Katalogdagi loyiha — o‘rnatishga tayyor yoki to‘liq sinovdan o‘tgan degani emas. Har bir agentning holati alohida belgilanadi. Dastur avval tekshiradi, keyin o‘rnatishga ruxsat beradi.
