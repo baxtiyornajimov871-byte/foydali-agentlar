@@ -220,13 +220,13 @@
       "category": "universal_yordamchi",
       "priority": "keyin",
       "purpose": "Lokal-first desktop yordamchi: xotira, workflow, MCP, brauzer, shell va fayllar.",
-      "repository": "https://github.com/siddsachar/Thoth",
-      "license": "tekshirish kerak",
+      "repository": "https://github.com/tokwalabs/Thoth",
+      "license": "Apache-2.0",
       "language": "Python",
       "windows_status": "Windows qo‘llovi README’da ko‘rsatilgan; qurilmada sinov kerak",
       "install_status": "manba tekshirildi, sinov kerak",
       "risk": "yuqori",
-      "notes": "Ko‘p funksiyali va keng arxitektura. 16 GB RAM, CPU-only qurilmada to‘liq runtime og‘ir bo‘lishi mumkin; hozircha xotira/workflow dizayni uchun namuna."
+      "notes": "2026-12-03 tekshiruvida tokwaLabs/Thoth Apache-2.0 fork sifatida ko‘rindi; README release manzilini siddsachar/Thoth deb ko‘rsatadi. U upstream row-bot bilan bog‘liq; aniq commit va dependency grafigi tekshirilmasdan ko‘chirib qo‘shilmaydi. 16 GB CPU-only qurilmada resurs sinovi shart."
     },
     {
       "id": "pan-agent",
