@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "language": "uz",
-  "last_reviewed": "2026-11-27",
-  "note": "Bu boshlang‘ich nomzodlar katalogi. Ro‘yxatga kirish o‘rnatishga tayyor yoki Windows’da sinovdan o‘tgan degani emas.",
+  "last_reviewed": "2026-12-03",
+  "note": "Boshlang‘ich nomzodlar va 2026-12-03 kuni README/manba darajasida ko‘rib chiqilgan 6 ta desktop agent. Katalogga qo‘shilish o‘rnatishga tayyor yoki amaliy sinovdan o‘tgan degani emas.",
   "agents": [
     {
       "id": "cline",
@@ -199,6 +199,90 @@
       "install_status": "katalogda",
       "risk": "yuqori",
       "notes": "Model fayllari, kelib chiqishi va ovoz egasining roziligi tekshiriladi."
+    },
+    {
+      "id": "win-agent",
+      "name": "win-agent",
+      "category": "windows_boshqaruvi",
+      "priority": "birinchi_sinov",
+      "purpose": "Kichik lokal modellar uchun guided rejimda Windows, fayl va PowerShell amallarini xavfsiz vositalar orqali bajarish.",
+      "repository": "https://github.com/zhoubingxuan/win-agent",
+      "license": "Apache-2.0",
+      "language": "TypeScript",
+      "windows_status": "README bo‘yicha Windows agent; qurilmada sinov kerak",
+      "install_status": "manba tekshirildi, sinov kerak",
+      "risk": "yuqori",
+      "notes": "Ollama/LM Studio, kontekst budjeti, sandbox va foydalanuvchi tasdig‘i bor. Katalogdagi birinchi backend nomzodi; o‘zbekcha tool-call sifati amaliy sinovdan o‘tkaziladi."
+    },
+    {
+      "id": "thoth",
+      "name": "Thoth",
+      "category": "universal_yordamchi",
+      "priority": "keyin",
+      "purpose": "Lokal-first desktop yordamchi: xotira, workflow, MCP, brauzer, shell va fayllar.",
+      "repository": "https://github.com/siddsachar/Thoth",
+      "license": "tekshirish kerak",
+      "language": "Python",
+      "windows_status": "Windows qo‘llovi README’da ko‘rsatilgan; qurilmada sinov kerak",
+      "install_status": "manba tekshirildi, sinov kerak",
+      "risk": "yuqori",
+      "notes": "Ko‘p funksiyali va keng arxitektura. 16 GB RAM, CPU-only qurilmada to‘liq runtime og‘ir bo‘lishi mumkin; hozircha xotira/workflow dizayni uchun namuna."
+    },
+    {
+      "id": "pan-agent",
+      "name": "Pan-Agent",
+      "category": "windows_boshqaruvi",
+      "priority": "keyin",
+      "purpose": "Go/Tauri asosidagi desktop agent: screenshot, klaviatura, sichqoncha, oynalar, shell va HTTP API.",
+      "repository": "https://github.com/Euraika-Labs/pan-agent",
+      "license": "MIT",
+      "language": "Go",
+      "windows_status": "Windows installer mavjudligi README’da ko‘rsatilgan; amaliy sinov kerak",
+      "install_status": "manba tekshirildi, sinov kerak",
+      "risk": "yuqori",
+      "notes": "README 103-pattern approval system va lokal LLM endpointlarini ta’riflaydi. GitHub sahifasida GitLab homepage ko‘rsatilgan; upstream, release va imzo tekshirilmaguncha o‘rnatilmaydi."
+    },
+    {
+      "id": "pok-agent",
+      "name": "POK-Agent",
+      "category": "windows_boshqaruvi",
+      "priority": "ikkinchi_sinov",
+      "purpose": "Windows UI Automation, OCR, desktop boshqaruvi, xavfga asoslangan tasdiq va agent xotirasi.",
+      "repository": "https://github.com/Acekorneya/POK-Agent",
+      "license": "Apache-2.0",
+      "language": "Rust",
+      "windows_status": "Windows 10/11 desktop qo‘llovi README’da ko‘rsatilgan; qurilmada sinov kerak",
+      "install_status": "manba tekshirildi, sinov kerak",
+      "risk": "yuqori",
+      "notes": "Rust/Tauri, Ollama/LM Studio imkoniyati va risk-based approval. Katta reja + tezkor model yondashuvi bor, ammo 16 GB CPU qurilmada ikki modelni parallel ishlatish tavsiya etilmaydi."
+    },
+    {
+      "id": "nova-ai",
+      "name": "NOVA",
+      "category": "universal_yordamchi",
+      "priority": "keyin",
+      "purpose": "Lokal LLM, MCP, skills, web research, terminal, fayllar va desktop boshqaruvini bitta workstation’da birlashtirish.",
+      "repository": "https://github.com/GoatSecurity/nova-ai",
+      "license": "MIT",
+      "language": "Python",
+      "windows_status": "Windows qo‘llovi README’da ko‘rsatilgan; amaliy sinov kerak",
+      "install_status": "manba tekshirildi, sinov kerak",
+      "risk": "yuqori",
+      "notes": "Ollama/LM Studio, FastAPI va Python 3.11+. Vision model talab qilinadigan desktop amallari modelga bog‘liq; dependency va resurs sarfi tekshiriladi."
+    },
+    {
+      "id": "orbit-desktop",
+      "name": "Orbit",
+      "category": "universal_yordamchi",
+      "priority": "keyin",
+      "purpose": "Workspace, lokal model hub, agent profillari, skills va tasdiqlash oqimiga ega desktop agent.",
+      "repository": "https://github.com/aaka3h/orbit-desktop",
+      "license": "MIT",
+      "language": "TypeScript",
+      "windows_status": "Windows beta build borligi README’da ko‘rsatilgan; interaktiv Windows sinovi kerak",
+      "install_status": "manba tekshirildi, sinov kerak",
+      "risk": "yuqori",
+      "notes": "Ollama bilan ishlaydi; screenshot uchun vision-capable model kerak. README beta paketlar interaktiv Windows sinovidan to‘liq o‘tmaganini qayd etadi."
     }
   ]
 }
