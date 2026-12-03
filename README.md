@@ -53,6 +53,11 @@ Yangi qo‘shilgan loyihalar bo‘yicha qisqa saralash: [docs/KATALOG_SARALASH.m
 
 Tanlash va xavfsizlik qoidalari: [docs/AGENT_TANLASH_QOIDALARI.md](docs/AGENT_TANLASH_QOIDALARI.md)
 
+
+## Yagona Windows AI yordamchisi
+
+Olti istiqbolli loyiha (win-agent, Thoth, Pan-Agent, POK-Agent, NOVA va Orbit) asosida bitta o‘zbekcha, lokal-first Windows yordamchisini yaratish rejasi: [Yagona Windows AI yordamchisi arxitekturasi](docs/YAGONA_WINDOWS_AI_YORDAMCHI_ARXITEKTURASI.md). Olti manba kodini ko‘r-ko‘rona birlashtirmaymiz; foydali arxitektura g‘oyalari alohida modullarda qayta ishlab chiqiladi. Dastlabki prototip HP Pavilion (Ryzen 7 7730U, 16 GB RAM, integratsiyalashgan Radeon) va Ollama uchun moslanadi.
+
 ## Muhim
 
 Katalogdagi loyiha — o‘rnatishga tayyor yoki to‘liq sinovdan o‘tgan degani emas. Har bir agentning holati alohida belgilanadi. Dastur avval tekshiradi, keyin o‘rnatishga ruxsat beradi.
