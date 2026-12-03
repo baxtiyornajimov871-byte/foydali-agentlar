@@ -1,0 +1,44 @@
+name: Windows MVP tekshiruvi
+
+on:
+  push:
+    branches:
+      - main
+      - feature/unified-windows-agent-architecture
+  pull_request:
+
+jobs:
+  syntax:
+    runs-on: windows-latest
+    steps:
+      - name: Repozitoriyni olish
+        uses: actions/checkout@v4
+
+      - name: Python 3.11 sozlash
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Python sintaksisini tekshirish
+        run: python -m py_compile app/main.py
+
+      - name: PowerShell skriptlarini tahlil qilish
+        shell: pwsh
+        run: |
+          $allErrors = @()
+          foreach ($file in @("scripts/setup.ps1", "scripts/start.ps1")) {
+            $tokens = $null
+            $parseErrors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile(
+              (Resolve-Path $file),
+              [ref]$tokens,
+              [ref]$parseErrors
+            ) | Out-Null
+            if ($parseErrors.Count -gt 0) {
+              $allErrors += $parseErrors
+            }
+          }
+          if ($allErrors.Count -gt 0) {
+            $allErrors | Format-List
+            exit 1
+          }
