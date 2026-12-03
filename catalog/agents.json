@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "language": "uz",
-  "last_reviewed": "2026-11-27",
-  "note": "Katalogda agentlar bilan birga ularni qo‘llab-quvvatlovchi framework, model ishga tushirish muhiti va media/hujjat vositalari ham bor. project_type ularning vazifasini farqlaydi. Barchasi katalog nomzodi; o‘rnatilgan yoki mahalliy sinovdan o‘tgan degani emas. Tashqi kodlar nusxalanmaydi, rasmiy manbalari ko‘rsatiladi.",
+  "last_reviewed": "2026-12-03",
+  "note": "Katalogda agentlar bilan birga ularni qo‘llab-quvvatlovchi framework, model ishga tushirish muhiti va media/hujjat vositalari ham bor. project_type ularning vazifasini farqlaydi. Barchasi katalog nomzodi; o‘rnatilgan yoki mahalliy sinovdan o‘tgan degani emas. Tashqi kodlar nusxalanmaydi, rasmiy manbalari ko‘rsatiladi. 2026-12-03 kuni win-agent, Thoth, Pan-Agent, POK-Agent, NOVA va Orbit qo‘shildi; barchasi mustaqil tekshiruv va noutbukda sinov kutmoqda.",
   "agents": [
     {
       "id": "hermes-agent",
@@ -573,6 +573,96 @@
       "risk": "yuqori",
       "notes": "Loyiha README’sida v1.0.0 stable release va xavfsizlik tekshiruvlari qayd etilgan. Wake-word Jarvis, lokal buyruq yo‘naltirish va xotira bor. Desktop automation klaviatura, sichqoncha va clipboardga ta’sir qilishi mumkin; avval kod va ruxsatlar tekshirilsin, kundalik ish papkalariga keng ruxsat berilmasin. Yangi va kichik hamjamiyatli loyiha, mustaqil audit talab etiladi.",
       "project_type": "agent"
+    },
+    {
+      "id": "win-agent",
+      "name": "win-agent",
+      "category": "windows_boshqaruvi",
+      "priority": "birinchi_prototip",
+      "project_type": "windows_agent",
+      "purpose": "Kichik lokal modellar uchun Windows avtomatlashtirish: fayl, PowerShell, tizim, MCP, screenshot va guided rejim.",
+      "repository": "https://github.com/zhoubingxuan/win-agent",
+      "license": "Apache-2.0",
+      "language": "TypeScript",
+      "windows_status": "README’da Windows 10/11 va Ollama ko‘rsatilgan; HP Pavilion’da amaliy sinov kerak",
+      "install_status": "nomzod; o‘rnatilmagan",
+      "risk": "yuqori",
+      "notes": "Node.js 20.3+ talab qiladi. Guided rejim va kontekst byudjeti foydali. README’da inglizcha/xitoycha interfeys ko‘rsatilgan; o‘zbekcha UI alohida ishlab chiqiladi. Derivative ishda muallif @zhoubingxuan kreditini saqlash kerak."
+    },
+    {
+      "id": "thoth",
+      "name": "Thoth",
+      "category": "shaxsiy_yordamchi",
+      "priority": "keyingi_bosqich",
+      "project_type": "agent_platformasi",
+      "purpose": "Lokal-first ko‘p funksiyali yordamchi: xotira, ko‘p vosita, brauzer, ovoz, ko‘nikmalar, ish oqimlari va MCP.",
+      "repository": "https://github.com/tokwalabs/Thoth",
+      "license": "Apache-2.0 (GitHub metadata)",
+      "language": "aniqlashtirish kerak",
+      "windows_status": "README Windows desktop installer borligini bildiradi; mahalliy resurs va Ollama integratsiyasi sinovdan o‘tishi kerak",
+      "install_status": "nomzod; o‘rnatilmagan",
+      "risk": "yuqori",
+      "notes": "Juda keng funksiyali; 16 GB RAM va CPU-only qurilmada to‘liq stackni ko‘chirish o‘rniga xotira/ish oqimi g‘oyalarini tanlab olish. README 39 ta lokal tool-calling modelni tilga oladi."
+    },
+    {
+      "id": "pan-agent",
+      "name": "Pan-Agent",
+      "category": "windows_boshqaruvi",
+      "priority": "arxitektura_manbasi",
+      "project_type": "desktop_agent",
+      "purpose": "Kompyuterni boshqarish: screenshot, klaviatura, sichqoncha, oynalar, terminal, brauzer va risk asosidagi tasdiqlash.",
+      "repository": "https://github.com/Euraika-Labs/pan-agent",
+      "license": "MIT",
+      "language": "Go",
+      "windows_status": "README Windows native PC-control borligini bildiradi; Windows installer imzolanmagan, Defender/SmartScreen ogohlantirishi mumkin",
+      "install_status": "nomzod; o‘rnatilmagan",
+      "risk": "yuqori",
+      "notes": "Bitta Go binary + Tauri desktop; full desktop build uchun Go, Node.js va Rust talab qilinadi. GitLab asosiy manbasi ekanini qayta tekshirish kerak. 103-pattern approval g‘oyasi foydali."
+    },
+    {
+      "id": "pok-agent",
+      "name": "POK-Agent",
+      "category": "windows_boshqaruvi",
+      "priority": "gui_prototip",
+      "project_type": "windows_agent",
+      "purpose": "Windows UI Automation, OCR va ekran orqali boshqarish; rejalashtiruvchi va tezkor bajaruvchi model arxitekturasi.",
+      "repository": "https://github.com/Acekorneya/POK-Agent",
+      "license": "Apache-2.0",
+      "language": "Rust",
+      "windows_status": "README Windows 10/11 uchun native; Windows installer imzolanmagan",
+      "install_status": "nomzod; o‘rnatilmagan",
+      "risk": "yuqori",
+      "notes": "UI Automation + OCR oddiy screenshot-visionga qaraganda ayrim vazifalarda aniqroq. Planner misollari hosted Nemotron’dan foydalangan; to‘liq lokal/API-free rejimni alohida tasdiqlash zarur."
+    },
+    {
+      "id": "nova-ai",
+      "name": "NOVA",
+      "category": "shaxsiy_yordamchi",
+      "priority": "mcp_va_kengaytmalar",
+      "project_type": "desktop_agent",
+      "purpose": "Local-first AI workstation: Ollama/LM Studio, terminal, fayllar, web research, MCP va agent ko‘nikmalari.",
+      "repository": "https://github.com/GoatSecurity/nova-ai",
+      "license": "MIT",
+      "language": "Python",
+      "windows_status": "README Windows installer va Ollama/LM Studio yo‘lini ko‘rsatadi; HP Pavilion’da sinov kerak",
+      "install_status": "nomzod; o‘rnatilmagan",
+      "risk": "yuqori",
+      "notes": "MCP, skills va lokal-first yondashuvlari foydali. O‘rnatishdan oldin installer imzosi, yangilanishi va shell ruxsatlari tekshiriladi."
+    },
+    {
+      "id": "orbit-desktop",
+      "name": "Orbit",
+      "category": "desktop_interfeys",
+      "priority": "interfeys_va_ish_muhiti",
+      "project_type": "desktop_agent",
+      "purpose": "Desktop agent interfeysi, workspace, bot profillari, skills, browser va foydalanuvchi tasdiqlari.",
+      "repository": "https://github.com/aaka3h/orbit-desktop",
+      "license": "MIT",
+      "language": "TypeScript",
+      "windows_status": "README Windows x64 beta installer borligini bildiradi; interaktiv Windows vazifalari hali to‘liq tasdiqlanmagan",
+      "install_status": "nomzod; o‘rnatilmagan",
+      "risk": "yuqori",
+      "notes": "v0.3.0 beta va unsigned installer. UI/workspace/skills oqimi uchun o‘rganiladi; desktop mouse/keyboard helper ixtiyoriy va alohida Python muhit talab qiladi."
     }
   ]
 }
