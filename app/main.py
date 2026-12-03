@@ -129,7 +129,7 @@ class AgentLauncher:
 
         footer = tk.Frame(outer, bg=BG)
         footer.pack(fill="x", side="bottom")
-        tk.Label(footer, text="Birinchi sinov moduli: win-agent 2.7.0  •  Lokal Ollama",
+        tk.Label(footer, text="win-agent 2.7.0 by @zhoubingxuan (Apache-2.0)  •  Lokal Ollama",
                  bg=BG, fg=MUTED, font=("Segoe UI", 8)).pack(side="left")
         tk.Button(footer, text="Holatni tekshirish", command=self.refresh_status,
                   bg=BG, fg=BLUE, activebackground=BG, relief="flat",
