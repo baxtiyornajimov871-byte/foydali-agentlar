@@ -5,6 +5,7 @@ import os
 import shutil
 import subprocess
 import threading
+import time
 import urllib.error
 import urllib.request
 import webbrowser
@@ -206,8 +207,8 @@ class AgentLauncher:
                 creationflags=getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0),
             )
             self.status_text.config(text="Agent ishga tushmoqda…", fg=BLUE)
-            self.root.after(3500, self.open_panel)
             self.root.after(1200, self._check_process)
+            threading.Thread(target=self._wait_for_server, daemon=True).start()
         except OSError as exc:
             messagebox.showerror(APP_NAME, f"Agentni ishga tushirib bo‘lmadi:\n{exc}")
 
@@ -216,6 +217,25 @@ class AgentLauncher:
             self.status_text.config(text="Agent jarayoni ishlayapti", fg=ACCENT)
         elif self.process:
             self.status_text.config(text="Agent ishga tushmadi — log faylini tekshiring", fg=RED)
+
+    def _wait_for_server(self):
+        for _ in range(30):
+            if not self.process or self.process.poll() is not None:
+                break
+            try:
+                with urllib.request.urlopen(WEB_URL, timeout=1):
+                    self.root.after(0, self._server_ready)
+                    return
+            except (OSError, urllib.error.URLError):
+                time.sleep(1)
+        self.root.after(0, self._server_unavailable)
+
+    def _server_ready(self):
+        self.status_text.config(text="Agent tayyor — boshqaruv paneli ochildi", fg=ACCENT)
+        webbrowser.open(WEB_URL)
+
+    def _server_unavailable(self):
+        self.status_text.config(text="Panel javob bermadi — log faylini tekshiring", fg=RED)
 
     def open_panel(self):
         webbrowser.open(WEB_URL)
