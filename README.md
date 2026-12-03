@@ -62,7 +62,7 @@ Yoki:
 py -3 app\main.py
 ```
 
-### Hozirgi MVP chegaralari
+### Tashqi loyiha muallifligi\n\nBirinchi backend sinovi — [win-agent](https://github.com/zhoubingxuan/win-agent), muallif: **@zhoubingxuan**, litsenziya: **Apache-2.0**. Uning manba kodi alohida papkaga olinadi; bu repozitoriyga ko‘chirib qo‘yilmaydi.\n\n## Hozirgi MVP chegaralari
 
 - win-agent alohida `D:\AI\Agents\win-agent` papkasiga olinadi; asl loyiha repozitoriyga ko‘chirib qo‘yilmaydi.
 - Agentning ish papkasi `D:\AI\FoydaliAgentlar\workspace`, ma’lumotlari esa `D:\AI\FoydaliAgentlar\data`.
