@@ -41,6 +41,20 @@ if (Test-Path $AgentPath) {
     if ($LASTEXITCODE -ne 0) { throw "win-agent GitHub'dan yuklanmadi." }
 }
 
+# Win-agent hozircha UI tilida faqat en/zh variantlarini beradi.
+# Shu sababli agent javoblari uchun inglizcha yo'riqnoma o'zbekcha ko'rsatmaga almashtiriladi.
+$SettingsFile = Join-Path $AgentPath "src\settings.ts"
+$SettingsText = [System.IO.File]::ReadAllText($SettingsFile)
+$EnglishInstruction = 'en: "Always answer the user in English, even when the question is written in another language.",'
+$UzbekInstruction = 'en: "Always answer the user in Uzbek using Latin script, even when the question is written in another language.",'
+if ($SettingsText.Contains($EnglishInstruction)) {
+    $SettingsText = $SettingsText.Replace($EnglishInstruction, $UzbekInstruction)
+    [System.IO.File]::WriteAllText($SettingsFile, $SettingsText, [System.Text.UTF8Encoding]::new($false))
+    Write-Host "Agent javoblari uchun o'zbekcha ko'rsatma qo'shildi." -ForegroundColor Green
+} elseif (-not $SettingsText.Contains($UzbekInstruction)) {
+    throw "win-agent til ko'rsatmasi kutilgan formatda emas. Qo'lda tekshirish kerak."
+}
+
 Push-Location $AgentPath
 try {
     Write-Host "NPM bog'liqliklari xavfsiz rejimda o'rnatilmoqda..." -ForegroundColor Cyan
