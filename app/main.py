@@ -13,6 +13,8 @@ from pathlib import Path
 import tkinter as tk
 from tkinter import messagebox, ttk
 
+from chat_window import ChatWindow
+
 APP_NAME = "FOYDALI AGENTLAR"
 BACKEND_DIR = Path(r"D:\AI\Agents\win-agent")
 DATA_DIR = Path(r"D:\AI\FoydaliAgentlar\data")
@@ -43,6 +45,7 @@ class AgentLauncher:
         self.process: subprocess.Popen | None = None
         self.log_handle = None
         self.models: list[str] = []
+        self.chat_window = None
         self.root.title(f"{APP_NAME} — Windows AI boshqaruvchisi")
         self.root.geometry("820x590")
         self.root.minsize(720, 520)
@@ -102,6 +105,9 @@ class AgentLauncher:
                  font=("Segoe UI", 11, "bold")).pack(anchor="w")
         buttons = tk.Frame(backend, bg=PANEL)
         buttons.pack(fill="x", pady=(12, 0))
+        tk.Button(buttons, text="AI yordamchi", command=self.open_chat,
+            bg=BLUE, fg="#08172d", activebackground="#9bc0ff", relief="flat",
+            padx=15, pady=10, font=("Segoe UI", 10, "bold")).pack(side="left", padx=(0, 9))
         self.start_button = tk.Button(buttons, text="Agentni ishga tushirish",
             command=self.start_agent, bg=ACCENT, fg="#06231d",
             activebackground="#63e4c5", relief="flat", padx=15, pady=10,
@@ -236,6 +242,12 @@ class AgentLauncher:
 
     def _server_unavailable(self):
         self.status_text.config(text="Panel javob bermadi — log faylini tekshiring", fg=RED)
+
+    def open_chat(self):
+        if self.chat_window is not None and self.chat_window.window.winfo_exists():
+            self.chat_window.window.lift()
+            return
+        self.chat_window = ChatWindow(self.root, lambda: self.model_var.get())
 
     def open_panel(self):
         webbrowser.open(WEB_URL)

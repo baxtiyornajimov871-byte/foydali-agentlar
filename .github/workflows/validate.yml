@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - feature/unified-windows-agent-architecture
+      - feature/local-chat-file-assistant
   pull_request:
 
 jobs:
@@ -20,7 +21,7 @@ jobs:
           python-version: "3.11"
 
       - name: Python sintaksisini tekshirish
-        run: python -m py_compile app/main.py
+        run: python -m py_compile app/main.py app/chat_window.py
 
       - name: PowerShell skriptlarini tahlil qilish
         shell: pwsh
