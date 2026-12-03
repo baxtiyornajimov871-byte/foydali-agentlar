@@ -80,16 +80,40 @@ Shuning uchun:
 
 Bu jadval kodlarni birlashtirishni anglatmaydi. Litsenziya va texnik qarz sababli dastlab adapter va g‘oyalarni mustaqil arxitekturaga moslashtiramiz.
 
-## 5. Dastlabki texnik qaror
+## 5. Oltita tayyor loyihani moslashtirish bo‘yicha yangi qaror
 
-Birinchi prototipda:
-- Orkestrator va model adapterini alohida interfeys qilib yozish.
-- win-agent’ni mustaqil, izolyatsiyalangan backend sifatida sinash; uning kodini bizning repoga nusxalamaslik.
-- Fayl va PowerShell vositalarini faqat maxsus test workspace’da sinash.
-- Windows desktop boshqaruvini darhol yoqmaslik; avval POK-Agent yoki Pan-Agent’ning rasmiy release/build va xavfsizlik talablarini tekshirib, adapter tanlash.
-- Thoth/NOVA/Orbit funksiyalarini keyingi bosqichlar uchun katalogda saqlash.
+Talab: yangi agent yadrosini noldan yozish emas. Oltita upstream loyiha alohida manba sifatida saqlanadi; FOYDALI AGENTLAR ularni yagona o‘zbekcha boshqaruv markazidan ishga tushiradigan, holatini tekshiradigan va umumiy ruxsat siyosatini qo‘llaydigan adapter/orchestrator qatlamiga aylanadi.
 
-Agar win-agent kichik model bilan testlardan o‘tmasa, uni majburan asos qilib olmaymiz. Mustaqil, cheklangan tool layer yozish yoki POK-Agent yadrosini alohida baholash mumkin.
+### Integratsiya usuli
+- Har bir upstream o‘zining alohida papkasida, lockfile, dependency va litsenziyasi bilan qoladi. Kodlarni bitta Python/Node loyihasiga aralashtirmaymiz.
+- `D:\AI\Agents\<agent-id>` — alohida runtime; `D:\AI\AgentData\<agent-id>` — agentga xos sozlama, xotira va loglar; umumiy foydalanuvchi workspace alohida ruxsat bilan beriladi.
+- Har bir agent uchun adapter kontrakti: `detect()`, `install_status()`, `health()`, `start()`, `stop()`, `capabilities()`, `configure_local_model()`. Adapter mavjud bo‘lmagan boshqaruv API’sini taxmin qilmaydi; CLI yoki localhost API faqat upstream hujjatida tasdiqlansa ishlatiladi.
+- Umumiy chat so‘rovni vazifa turiga qarab mos agentga yo‘naltiradi. Bir vazifa uchun bir nechta agentni parallel ishlatmaydi; avval bittasi, zarurat bo‘lsa foydalanuvchi roziligi bilan delegatsiya.
+- Umumiy ruxsat qatlami agentning ichki tasdiq tizimini o‘chirib qo‘ymaydi. Ikki qatlamdan qaysi biri qat’iyroq bo‘lsa, o‘sha qoida ustun.
+- O‘zbekcha interfeys barcha agentlarda kafolatlanmaydi. Boshqaruv markazi va biz qo‘shgan prompt/adapter matnlari o‘zbekcha bo‘ladi; upstream UI tarjimasi alohida ish.
+
+### Oltita upstream uchun aniq moslashtirish yo‘li
+
+| Upstream | Bizdagi adapter roli | Integratsiya tartibi va cheklov |
+|---|---|---|
+| win-agent (`zhoubingxuan/win-agent`) | Windows tool backend, fayl/PowerShell va guided rejim | Mavjud Node runtime alohida qoladi. `start:web`/CLI buyruqlari, port, workspace va Ollama OpenAI-compatible endpointi real config bilan tekshiriladi. Hozir o‘rnatilgan, ammo hali to‘liq qabul sinovidan o‘tmagan. |
+| Thoth (`tokwalabs/Thoth`) | Keng qamrovli yordamchi, xotira, workflow, MCP | README’da Windows desktop, Ollama, 30 core tool va workflow ko‘rsatilgan. Repo Apache-2.0 fork; README release manzili `siddsachar/Thoth`ga yo‘naltiradi. Birinchi navbatda canonical upstream, commit, install/runtime va 16 GB RAM sarfi tekshiriladi. |
+| Pan-Agent (`Euraika-Labs/pan-agent`) | Go HTTP backend, desktop control, memory va approval | GitHub README GitLab’ni source of truth deydi. GitHub faqat mirror/release manbasi; GitLab upstream va release hash tekshirilmasdan avtomatik o‘rnatilmaydi. Local API `127.0.0.1:8642` hujjatlashtirilgan. |
+| POK-Agent (`Acekorneya/POK-Agent`) | Windows UI Automation, OCR, mouse/keyboard | Windows 10/11 native desktop agent. Rasmiy release asset hash tekshiriladi. Rust/Tauri build og‘ir; dastlab tayyor installer bilan alohida sandbox sinovi. Katta planner + kichik router modeli mavjud, lekin bu qurilmada ikki model parallel yuklanmaydi. |
+| NOVA (`GoatSecurity/nova-ai`) | Python/FastAPI workstation: terminal, fayl, MCP, web va desktop | README Python 3.11+, FastAPI, Ollama/LM Studio deydi. Desktop control vision-capable modelga bog‘liq. Venv, dependency, server port va workspace cheklovlari alohida adapterda boshqariladi. |
+| Orbit (`aaka3h/orbit-desktop`) | Workspace, skills, model hub, browser va approval UX | Node.js 24 LTS talab qiladigan beta; tayyor Windows installer mavjud, ammo upstream README interaktiv Windows sinovlari hali cheklanganini aytadi. Birinchi navbatda release hash va demo rejimida adapter sinovi. |
+
+### Qurilmaga mos bajarish tartibi
+1. Barcha oltita repozitoriy metadata, litsenziya, canonical source, release va dependency’lari tasdiqlanadi.
+2. Har birining tayyor Windows release’i bo‘lsa, source build o‘rniga hash tekshirilgan release afzal; yo‘q bo‘lsa build talabi va hajmi ko‘rsatiladi.
+3. Agentlar ketma-ket o‘rnatiladi, bir vaqtda faqat tanlangan agent va bitta lokal LLM ishga tushadi.
+4. Har agentning health-check va read-only sinovi o‘tmaguncha umumiy chat routeriga faol deb qo‘shilmaydi.
+5. Bir xil vazifalar (fayl, terminal, browser, desktop) umumiy ruxsat siyosati bilan tartibga solinadi; agentning o‘z approval mexanizmi saqlanadi.
+6. Qabul sinovidan o‘tmagan agent katalogda `tekshirilmoqda` holatida qoladi; UI uni ishlayapti deb ko‘rsatmaydi.
+
+Bu integratsiya yo‘li kodlarni ko‘r-ko‘rona nusxalash emas: har bir upstream’ning rasmiy ishga tushirish interfeysini adapter orqali ulashdir. Har bir upstream litsenziyasi va bildirishnomalari o‘z joyida saqlanadi.
+
+Agar biror agentda qo‘llab-quvvatlanadigan CLI/API bo‘lmasa, uning ichki funksiyalarini majburan chaqirish o‘rniga u alohida desktop dastur sifatida ochiladi; bunday holat yagona chatdan boshqariladi deb da’vo qilinmaydi.
 
 ## 6. Bosqichlar va qabul mezonlari
 
